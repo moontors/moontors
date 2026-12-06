@@ -77,7 +77,12 @@ they keep working when the window is closed.
   across the folder, right-click menus make, move, copy, rename and delete files, and images, PDFs
   and more preview in their tab.
 - **A terminal beside the agent.** Shells in a session's folder, or a project's, in tabs that every
-  session working in that folder shares, and that keep running when you close the window.
+  session working in that folder shares, and that keep running when you close the window. An
+  agent's shell block runs where it is, in a terminal under the block, from ▶ beside it.
+- **A browser for your agents.** Each session's agent drives a browser of its own: it opens pages,
+  reads them and clicks in them, and reads their console, requests and storage as a developer's
+  tools do. You watch the page live beside the session and use it at any time, on your computer
+  and your phone.
 - **Notes.** Plain text of your own, kept on your computer and never in your project: one for every
   project and session, one for each project and one for each session, side by side. The agents never
   read them.
@@ -97,7 +102,7 @@ they keep working when the window is closed.
 - **Several accounts for each agent.** Sign each agent in with your own plan, API key or cloud, to
   more than one account if you like, your team's and your own, and switch between them in Profile
   or on your phone. Each session goes on with its conversation on the new account as soon as it's
-  at rest, never in the middle of a turn.
+  at rest, never in the middle of a turn, unless you've pinned it to an account of its own.
 - **Usage at a glance.** A context meter on every card, token usage, and your account's limits,
   with a ring by Profile for each one near its end.
 - **Private by design.** No Moontors account needed. Moontors keeps your sessions on your computer,

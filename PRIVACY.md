@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 27 November 2026
+Last updated: 4 December 2026
 
 Moontors is a desktop app for running AI coding agents (Claude Code, Codex, Gemini CLI, Grok Build
 and OpenCode) on your own computer, with a phone app for Android and iPhone that shows and works
@@ -98,7 +98,13 @@ described under "What connects to the internet".
   `%APPDATA%\Moontors` on Windows, and `~/.config/Moontors` on Linux, or under `$XDG_CONFIG_HOME`):
   the window's preferences, the session last shown, and the caches the app's window keeps. On
   macOS, the system also keeps the app's preferences (`com.moontors.app`) and its saved window
-  state.
+  state. In a `browser` folder there only you can read, the sessions' browser: one profile for each
+  project (the sites' cookies, sign-ins, storage and cache, as any browser keeps them), shared by
+  that project's sessions, until you clear it (**Clear browser data** in the project's settings) or
+  remove the project; a session from before projects has its own, deleted with the session. Its
+  sign-ins are kept unencrypted in that folder and protected by its permissions, not your system's
+  keychain. An earlier version kept them in the `.moontors` folder, and Moontors moves them here
+  once. The browser keeps no tabs: its pages close when the background service stops.
 - **In an update cache folder** (`~/Library/Caches/moontors-updater` on macOS,
   `%LOCALAPPDATA%\moontors-updater` on Windows, and `~/.cache/moontors-updater` on Linux, or under
   `$XDG_CACHE_HOME`): the last downloaded update, until the next one replaces it, and on Windows the
@@ -147,6 +153,9 @@ left behind is deleted when the agent next starts.
 - **Sign out**, on **Profile**'s **Account** tab in Moontors, ends this computer's sign-in at
   Moontors' server and removes it from Moontors' database, and **Delete account…** there deletes the
   account from the server (see "Your Moontors account").
+- **Clear browser data**, in a project's settings, closes that project's sessions' browsers and
+  deletes the cookies, sign-ins, storage and cache of its profile; removing the project deletes the
+  profile too.
 - Removing an MCP server you added in Moontors removes it and its values from Moontors' database;
   removing one from a project's own file takes it out of that file.
 - Signing out of a provider in Moontors removes the API key or cloud credentials you gave it from
@@ -230,6 +239,11 @@ Moontors itself connects only to:
 - **PostHog** (eu.i.posthog.com), with the usage numbers and error reports, unless you turn them off;
   see "Usage numbers and error reports".
 
+**The session's browser,** which you or the agent open beside a session, connects to the pages
+opened in it and to what they load, as any browser does: each site sees your IP address and the
+cookies its project's profile holds for it. Moontors downloads nothing for it and adds nothing to
+its requests.
+
 **Git, when Moontors makes a worktree,** runs your repository's own hooks and filters (such as Git
 LFS), which may connect to the servers they name, as they would for any checkout.
 
@@ -266,6 +280,11 @@ What Moontors gives an agent goes only to that agent, which may pass it on to it
   separate run of Gemini CLI, none of which the agent keeps;
 - a subtask's answer, which Moontors passes to the session that started the subtask, together
   with your next prompt to it;
+- with the session's browser, what the agent reads in it when it uses its browser tools: the page's
+  text, screenshots, its console, its requests and their bodies, its storage and its cookies, on
+  pages you're signed in to as well, and cookies and storage can hold sign-in tokens. A page the
+  agent reads is part of its conversation, as a file it reads is. **Settings › Browser** can keep
+  agents from the browser altogether;
 - short requests, with no conversation, for the models your account can use and its usage limits,
   so Moontors can show them;
 - a report on a session that you send to OpenAI with Codex's `/feedback`: what it's about and your
@@ -635,7 +654,9 @@ exported transcript:
   as "iPhone"), with the secret the scanned code holds or, by the six-digit code, a proof that it
   knows the code; the six-digit code itself is never sent.
 - **Once paired,** what you do in the app: the requests to show and act on your sessions, your
-  messages, answers and choices, the photos and files you send, and the token it signs in with.
+  messages, answers and choices, the photos and files you send, what you tap, scroll and type in a
+  session's browser, and the token it signs in with. The browser's page reaches the phone as
+  pictures while you look at it, and the phone keeps none of them.
   Your computer's Moontors then handles them as the rest of this policy says, which includes giving
   your messages and files to the session's agent, which sends them to its vendor under your own
   account with them (see "What connects to the internet"). Moontors itself sends them nowhere
